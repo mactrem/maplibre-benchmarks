@@ -100,7 +100,7 @@
     "eslint-plugin-tsdoc": "0.3.0",
     "expect": "^29.7.0",
     "express": "^4.21.1",
-    "glob": "^11.0.0",
+    "glob": "^13.0.6",
     "is-builtin-module": "^4.0.0",
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^29.7.0",
