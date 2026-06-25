@@ -1,0 +1,30 @@
+import BitVector from "./flat/bitVector";
+import { SelectionVector } from "./filter/selectionVector";
+export default abstract class Vector<T extends ArrayBuffer = ArrayBuffer, K = unknown> {
+    private readonly _name;
+    protected readonly dataBuffer: T;
+    protected nullabilityBuffer: BitVector | null;
+    protected _size: number;
+    protected constructor(_name: string, dataBuffer: T, sizeOrNullabilityBuffer: number | BitVector);
+    getValue(index: number): K | null;
+    has(index: number): boolean;
+    get name(): string;
+    get size(): number;
+    presentValues(): SelectionVector;
+    presentValuesSelected(selectionVector: SelectionVector): SelectionVector;
+    nullableValues(): SelectionVector;
+    nullableValuesSelected(selectionVector: SelectionVector): SelectionVector;
+    protected abstract getValueFromBuffer(index: number): K;
+    abstract filter(value: K): SelectionVector;
+    abstract filterNotEqual(value: K): SelectionVector;
+    abstract match(values: K[]): SelectionVector;
+    abstract noneMatch(values: K[]): SelectionVector;
+    abstract filterSelected(value: K, selectionVector: SelectionVector): void;
+    abstract filterNotEqualSelected(value: K, selectionVector: SelectionVector): void;
+    abstract matchSelected(values: K[], selectionVector: SelectionVector): void;
+    abstract noneMatchSelected(values: K[], selectionVector: SelectionVector): void;
+    abstract greaterThanOrEqualTo(value: K): SelectionVector;
+    abstract smallerThanOrEqualTo(value: K): SelectionVector;
+    abstract greaterThanOrEqualToSelected(value: K, selectionVector: SelectionVector): void;
+    abstract smallerThanOrEqualToSelected(value: K, selectionVector: SelectionVector): void;
+}

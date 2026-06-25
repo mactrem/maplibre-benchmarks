@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Display a map</title>
+    <meta property="og:description" content="Initialize a map in an HTML element with MapLibre GL JS." />
+    <meta charset='utf-8'>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel='stylesheet' href='../../dist/maplibre-gl.css' />
+    <script src='../../dist/maplibre-gl-dev.js'></script>
+    <!--<script src='https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js'></script>-->
+    <!--<script src='../../dist/maplibre-gl.js'></script>-->
+
+    <style>
+        body { margin: 0; padding: 0; }
+        html, body, #map { height: 100%; }
+    </style>
+</head>
+<body>
+<!--<button onclick="">Change vector tiles format</button>-->
+<div id="map"></div>
+<script>
+    //const useMvt = true;
+    const useMvt = false;
+
+    if(!useMvt){
+        const map = new maplibregl.Map({
+            container: 'map',
+            //style: 'http://192.168.2.141:8081/omt/style.json',
+            //style: 'http://192.168.2.141:8081/omt/style_debug.json',
+            //style: 'http://192.168.2.141:8081/omt/style_line_polygon.json',
+            //style: 'http://192.168.2.141:8081/omt/style_polygon.json',
+            //style: 'http://192.168.2.141:8081/omt/style_polygon_subset.json',
+            //style: 'http://192.168.2.141:8081/omt/style_line.json',
+            //style: 'http://192.168.2.141:8081/omt/style_line_transportation_boundary.json',
+            //style: 'http://localhost:8081/omt/style_line_transportation_boundary_building.json',
+            //style: 'http://localhost:8081/omt/style.json',
+            //style: 'http://localhost:8081/omt/style_unoptimized.json',
+            //center: [12, 48],
+            //zoom: 5,
+            center: [15.957244879961156, 45.802395578432346],
+            //zoom: 16,
+            zoom: 0,
+            maplibreLogo: true
+        });
+
+        map.addControl(new maplibregl.NavigationControl());
+    }
+    else{
+        const map = new maplibregl.Map({
+            container: 'map',
+            //style: 'http://192.168.2.141:8081/mvt/style_line_polygon_mvt.json',
+            //style: 'http://192.168.2.141:8081/mvt/style_polygon_mvt.json',
+            //style: 'http://192.168.2.141:8081/mvt/style_debug_mvt.json',
+            //style: 'http://192.168.2.141:8081/mvt/style_polygon_subset_mvt.json',
+            //style: 'http://192.168.2.141:8081/mvt/style_line_transportation_boundary_mvt.json',
+            //style: 'http://192.168.2.141:8081/mvt/style_polygon_subset_mvt.json',
+            //style: 'http://localhost:8081/mvt/style_line_transportation_boundary_building_mvt.json',
+            //style: 'http://localhost:8081/mvt/style.json',
+            style: 'http://localhost:8081/mvt/style_unoptimized.json',
+            //style: 'http://lx003360.rsint.net:8080/api/basemaps/dark/style.json',
+            //center: [12, 48],
+            //zoom: 5,
+            center: [15.957244879961156, 45.802395578432346],
+            //zoom: 16,
+            zoom: 0,
+            maplibreLogo: true
+        });
+
+        map.addControl(new maplibregl.NavigationControl());
+    }
+</script>
+</body>
+
+</html>

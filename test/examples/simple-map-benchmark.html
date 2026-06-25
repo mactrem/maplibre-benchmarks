@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Display a map</title>
+    <meta property="og:description" content="Initialize a map in an HTML element with MapLibre GL JS." />
+    <meta charset='utf-8'>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel='stylesheet' href='../../dist/maplibre-gl.css' />
+    <script src='../../dist/maplibre-gl-dev.js'></script>
+
+    <style>
+        body { margin: 0; padding: 0; }
+        html, body, #map { height: 100%; }
+    </style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+    const useMvt = false;
+    const useOptimizedStyle = true;
+
+    const animationOptions = {
+        duration: 55_000,
+        essential: true,
+        //center: [9.986863499904487, 53.555603571305475], //Hamburg
+        //center: [11.574982163755266, 48.13935981426044], //Munich
+        //center: [15.975940574286094, 45.80619943019115], //Zagreb
+        //center: [8.807197429408136, 53.07538616090757], //Bremen
+        // center: [11.612075200297197, 48.12749787061591], //R&S Munich
+        //center: [11.575259831956549, 48.13751222350551], //Munich Marienplatz
+        //center: [-0.1305250376552994, 51.51165804695948],
+        //center:[8.52827, 47.37570],
+        //center: [8.508923648141009, 47.389500143249194], //Zurich
+        center: [11.612203341824666, 48.12802680673417], //R&S Munich
+        zoom: 16.4,
+        //speed: 0.10,
+    };
+    const animationOptions2 = {
+        duration: 20_000,
+        essential: true,
+        center: [11.565188122555286, 48.13980160328512, ], //Stachus Munich
+        //center: [11.575259831956549, 48.13751222350551], //Munich Marienplatz
+        //center: [-0.1305250376552994, 51.51165804695948],
+        //center:[8.52827, 47.37570],
+        zoom: 16.4,
+        //speed: 0.10,
+    };
+
+    if(!useMvt){
+        const map = new maplibregl.Map({
+            container: 'map',
+            style: useOptimizedStyle? 'http://localhost:8081/omt/style_optimized_mlt.json' :
+                'http://localhost:8081/omt/style_unoptimized_mlt.json',
+            center: [8.508923648141009, 47.389500143249194],
+            zoom: 0,
+            maplibreLogo: true
+        });
+
+        map.addControl(new maplibregl.NavigationControl());
+
+        map.on('load', () => {
+            map.flyTo(animationOptions);
+            setTimeout(() => {
+                map.flyTo(animationOptions2);
+            }, animationOptions.duration + 5_000);
+        });
+    }
+    else{
+        const map = new maplibregl.Map({
+            container: 'map',
+            style: useOptimizedStyle? 'http://localhost:8081/omt/style_optimized_mvt.json' :
+                'http://localhost:8081/omt/style_unoptimized_mvt.json',
+            center: [8.508923648141009, 47.389500143249194],
+            zoom: 0,
+            maplibreLogo: true
+        });
+
+        map.addControl(new maplibregl.NavigationControl());
+
+        map.on('load', () => {
+            map.flyTo(animationOptions);
+            setTimeout(() => {
+                map.flyTo(animationOptions2);
+            }, animationOptions.duration + 5_000);
+        });
+    }
+</script>
+</body>
+
+</html>
