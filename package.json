@@ -98,7 +98,7 @@
     "eslint-plugin-jest": "^28.8.3",
     "eslint-plugin-react": "^7.36.1",
     "eslint-plugin-tsdoc": "0.3.0",
-    "expect": "^29.7.0",
+    "expect": "^30.4.1",
     "express": "^4.21.1",
     "glob": "^11.0.0",
     "is-builtin-module": "^4.0.0",
