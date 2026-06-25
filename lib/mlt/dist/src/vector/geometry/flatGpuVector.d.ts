@@ -1,0 +1,14 @@
+import { SelectionVector } from "../filter/selectionVector";
+import { GpuVector } from "./gpuVector";
+import { SINGLE_PART_GEOMETRY_TYPE } from "./geometryType";
+import TopologyVector from "./topologyVector";
+export declare class FlatGpuVector extends GpuVector {
+    private readonly _geometryTypes;
+    constructor(_geometryTypes: Int32Array, triangleOffsets: Int32Array, indexBuffer: Int32Array, vertexBuffer: Int32Array, topologyVector: TopologyVector | null);
+    static create(geometryTypes: Int32Array, triangleOffsets: Int32Array, indexBuffer: Int32Array, vertexBuffer: Int32Array, topologyVector?: TopologyVector | null): GpuVector;
+    geometryType(index: number): number;
+    get numGeometries(): number;
+    filter(geometryType: SINGLE_PART_GEOMETRY_TYPE): SelectionVector;
+    filterSelected(geometryType: SINGLE_PART_GEOMETRY_TYPE, selectionVector: SelectionVector): void;
+    containsSingleGeometryType(): boolean;
+}

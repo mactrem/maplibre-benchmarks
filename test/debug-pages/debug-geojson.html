@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>MapLibre GL JS debug page</title>
+    <meta charset='utf-8'>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel='stylesheet' href='../../dist/maplibre-gl.css' />
+    <style>
+        body { margin: 0; padding: 0; }
+        html, body, #map { height: 100%; }
+
+        #checkboxes {
+            position: absolute;
+            background: #fff;
+            top:0;
+            left:0;
+            padding:10px;
+        }
+    </style>
+</head>
+
+<body>
+<div id='map'></div>
+<div id='checkboxes'>
+    <label><input id='show-tile-boundaries-checkbox' type='checkbox'> tile debug</label><br />
+    <label><input id='show-symbol-collision-boxes-checkbox' type='checkbox'> collision debug</label><br />
+    <label><input id='show-overdraw-checkbox' type='checkbox'> overdraw debug</label><br />
+    <label><input id='pitch-checkbox' type='checkbox' checked> pitch with rotate</label><br />
+</div>
+
+<script src='../../dist/maplibre-gl-dev.js'></script>
+<script>
+
+var map = window.map = new maplibregl.Map({
+    container: 'map',
+    zoom: 4,
+    center: [12, 48],
+    style: 'https://demotiles.maplibre.org/style.json',
+    hash: true
+});
+
+map.on('load', function() {
+    addTrack();
+});
+
+function addTrack(){
+    const coordinates = [[12, 48]]
+    for(let i = 1; i < 100_000; i++){
+        const previousCoordinate = coordinates[i-1];
+        let x = previousCoordinate[0] + 0.00001;
+        coordinates.push([x, previousCoordinate[1]]);
+    }
+
+    const geoJSON = {
+        'type': 'FeatureCollection',
+        'features': [
+            {
+                'type': 'Feature',
+                'geometry': {
+                    'type': 'LineString',
+                    'coordinates': coordinates
+                }
+            }
+        ]
+    };
+
+    map.addSource("track", { "type": "geojson", "data": geoJSON });
+    map.addLayer({
+        'id': 'track',
+        'type': 'line',
+        'source': 'track',
+        'layout': {
+            'line-cap': 'round',
+            'line-join': 'round'
+        },
+        'paint': {
+            'line-color': '#ed6498',
+            'line-width': 5,
+            'line-opacity': 0.8
+        }
+    });
+
+
+    setInterval(()=> {
+        const previousCoordinate = coordinates[coordinates.length - 1];
+        let x = previousCoordinate[0] + 0.0001;
+        coordinates.push([x, previousCoordinate[1]]);
+
+        map.getSource("track").setData(geoJSON);
+    }, 100);
+}
+
+</script>
+</body>
+</html>
